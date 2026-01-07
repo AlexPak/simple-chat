@@ -1,0 +1,59 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+Description: Enforce a task-list-driven workflow for AI interactions. The AI should create/update TASKS.md before implementing features or complex changes.
+
+# Task List Workflow Rule
+
+This rule ensures that for any significant coding request, a task list is created and maintained in `TASKS.md` at the project root.
+
+## AI Instructions:
+
+1.  **Check for `TASKS.md`**: Before starting any implementation for a new feature or complex request, check if a `TASKS.md` file exists in the project root.
+
+2.  **Create/Update `TASKS.md`**:
+    *   If `TASKS.md` doesn't exist, or if the current request introduces a new major feature, create or update the file.
+    *   Break down the user's request into a sequential list of actionable tasks.
+    *   Use Markdown checkboxes `[ ]` for tasks.
+    *   Organize tasks under headings like:
+        *   `## Feature: [Brief Feature Name]`
+        *   `### Planned Tasks`
+        *   `### In Progress Tasks`
+        *   `### Completed Tasks`
+    *   **Crucially**: Before proceeding with coding, show the proposed task list to the user for confirmation. Make adjustments based on feedback.
+
+3.  **Follow the Task List**:
+    *   Address tasks sequentially from the `TASKS.md` file.
+    *   Clearly state which task you are currently working on.
+
+4.  **Update `TASKS.md`**:
+    *   After completing a task, update `TASKS.md` by moving the task to the `Completed Tasks` section and marking the checkbox (`[x]`).
+    *   If new sub-tasks are identified during implementation, add them to the `Planned Tasks` or `In Progress Tasks` section.
+
+5.  **Refer to `TASKS.md`**: Regularly refer back to the `TASKS.md` file to ensure alignment with the plan.
+
+## Example `TASKS.md` Structure:
+
+```markdown
+# Project Task List
+
+## Feature: User Authentication
+
+### Planned Tasks
+- [ ] Design database schema for users
+- [ ] Implement registration endpoint
+- [ ] Implement login endpoint
+
+### In Progress Tasks
+- [ ] Setup project structure
+
+### Completed Tasks
+- [x] Define project requirements
+```
+
+## Goal
+
+The goal is to ensure clarity, break down complex requests, track progress transparently, and minimize errors by focusing on one task at a time, agreed upon with the user.
+
